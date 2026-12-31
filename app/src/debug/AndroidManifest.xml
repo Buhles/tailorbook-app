@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only for debug builds (what Run installs). Android normally allows only https://, but Laravel on the PC
+     is http://. The real app doesn't get this file and always uses https://app.tailorbook.co.za. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:usesCleartextTraffic="true" />
+
+</manifest>

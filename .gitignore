@@ -1,0 +1,16 @@
+*.iml
+.gradle
+.kotlin
+.idea
+.DS_Store
+build
+local.properties
+captures
+.externalNativeBuild
+.cxx
+/app/release
+
+# The key that signs the app. Keep it, and a backup, outside git.
+*.jks
+*.keystore
+keystore.properties
