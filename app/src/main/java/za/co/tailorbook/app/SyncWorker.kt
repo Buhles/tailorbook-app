@@ -10,6 +10,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import java.util.concurrent.TimeUnit
+import org.json.JSONException
 
 // Automatic sync. SyncWorker.schedule() asks Android: "sync as soon as there is internet".
 // With internet that is straight away. Without, Android waits and does it when the internet is back,
@@ -27,6 +28,8 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         } catch (e: ApiException) {
             // 401 logged out, 403 switched off: trying again won't help, the app shows what to do.
             return if (e.status == 401 || e.status == 403) Result.success() else Result.retry()
+        } catch (e: JSONException) {
+            return Result.retry()
         }
 
         // A change made while this was busy still has to go.

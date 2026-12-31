@@ -121,7 +121,7 @@ fun CustomersScreen(
 
         SyncLine(all, sync)
 
-        PullToRefreshBox(isRefreshing = sync.busy, onRefresh = { scope.launch { Sync.refresh() } }, modifier = Modifier.fillMaxSize()) {
+        PullToRefreshBox(isRefreshing = sync.busy, onRefresh = { Sync.refresh() }, modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),

@@ -98,7 +98,6 @@ private fun SyncBox() {
     val sync by Sync.status.collectAsState()
     val changed by Customers.changed.collectAsState()
     var text by remember { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
 
     LaunchedEffect(changed, sync) {
         val notOnline = Customers.countNotOnline()
@@ -112,7 +111,7 @@ private fun SyncBox() {
         if (sync.error.isNotEmpty()) {
             Text(sync.error, color = ErrorText, modifier = Modifier.padding(bottom = 8.dp))
         }
-        ActionButton("Sync now", { scope.launch { Sync.refresh() } }, icon = R.drawable.ic_arrows_rotate, busy = sync.busy, small = true)
+        ActionButton("Sync now", { Sync.refresh() }, icon = R.drawable.ic_arrows_rotate, busy = sync.busy, small = true)
     }
 }
 

@@ -17,7 +17,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -25,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.launch
 import za.co.tailorbook.app.Customers
 import za.co.tailorbook.app.Lock
 import za.co.tailorbook.app.R
@@ -51,7 +49,6 @@ private fun LockScreen(reason: Lock.Reason) {
     var askLogout by remember { mutableStateOf(false) }
     val sync by Sync.status.collectAsState()
     val changed by Customers.changed.collectAsState()
-    val scope = rememberCoroutineScope()
 
     LaunchedEffect(changed) { notOnline = Customers.countNotOnline() }
 
@@ -83,7 +80,7 @@ private fun LockScreen(reason: Lock.Reason) {
                     Text(sync.error, color = ErrorText, textAlign = TextAlign.Center)
                 }
 
-                ActionButton("Try again", { scope.launch { Sync.refresh() } }, modifier = Modifier.fillMaxWidth(), icon = R.drawable.ic_arrows_rotate, busy = sync.busy)
+                ActionButton("Try again", { Sync.refresh() }, modifier = Modifier.fillMaxWidth(), icon = R.drawable.ic_arrows_rotate, busy = sync.busy)
                 TextButton(onClick = { askLogout = true }) { Text("Log out") }
             }
         }

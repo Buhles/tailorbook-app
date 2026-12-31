@@ -1,9 +1,14 @@
 package za.co.tailorbook.app
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 
 // Keeps the phone and the server the same: first send this phone's changes, then get the new ones.
@@ -19,10 +24,19 @@ object Sync {
 
     private val oneAtATime = Mutex()
 
+    // Not a screen's own scope: a sync must finish, also when that screen closes halfway.
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
     /** For the screens: never throws, a problem is shown through `status`. */
-    suspend fun refresh() {
+    fun refresh() {
+        if (status.value.busy) return
         status.value = Status(busy = true)
-        val error = try {
+        scope.launch { status.value = Status(error = syncForScreen()) }
+    }
+
+    /** The problem to show, or empty. */
+    private suspend fun syncForScreen(): String =
+        try {
             syncNow()
             ""
         } catch (e: ApiException) {
@@ -32,9 +46,9 @@ object Sync {
                 e.status == 0 -> "No internet. You can keep working, everything is saved on this phone."
                 else -> e.message.orEmpty()
             }
+        } catch (e: JSONException) {
+            "The server gave a strange answer. Please try again."
         }
-        status.value = Status(error = error)
-    }
 
     /** Throws an ApiException without internet. Nothing is lost: the changes wait for the next time. */
     suspend fun syncNow() = oneAtATime.withLock {

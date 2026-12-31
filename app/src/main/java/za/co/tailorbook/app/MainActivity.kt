@@ -26,8 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import za.co.tailorbook.app.ui.CustomerFormScreen
 import za.co.tailorbook.app.ui.CustomerScreen
 import za.co.tailorbook.app.ui.CustomersScreen
@@ -66,7 +64,7 @@ class MainActivity : ComponentActivity() {
 
                     if (loggedIn) {
                         // Straight after logging in there is no onResume.
-                        LaunchedEffect(Unit) { if (!Sync.status.value.busy) Sync.refresh() }
+                        LaunchedEffect(Unit) { Sync.refresh() }
                         LockGate { LoggedIn() }
                     } else {
                         LoginScreen()
@@ -81,7 +79,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         Lock.check()
         if (Auth.token != null) {
-            lifecycleScope.launch { Sync.refresh() }
+            Sync.refresh()
             SyncWorker.schedule(applicationContext)
         }
     }

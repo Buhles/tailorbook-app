@@ -13,8 +13,8 @@ android {
         applicationId = "za.co.tailorbook.app"
         minSdk = 26 // Android 8 and newer
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2 // plus 1 for every new version users get
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "za.co.tailorbook.app.TestRunner"
     }
